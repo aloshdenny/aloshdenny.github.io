@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment Confirmed | AOXO | Alosh Denny</title>
+  <meta name="description" content="Your consultation booking payment has been confirmed. AOXO will be in touch shortly.">
+  <meta name="theme-color" content="#050505">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css?v=8">
+
+  <style>
+    .success-hero {
+      padding: 12rem 0 4rem;
+      text-align: center;
+      min-height: 60vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .success-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 4rem 3.5rem;
+      max-width: 600px;
+      margin: 0 auto;
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      animation: fadeInUp 0.6s ease-out forwards;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(25px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .success-icon {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #10b981, #059669);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 2rem;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
+      50% { box-shadow: 0 0 0 20px rgba(16, 185, 129, 0); }
+    }
+
+    .success-icon svg {
+      width: 40px;
+      height: 40px;
+      stroke: white;
+      stroke-width: 3;
+      fill: none;
+    }
+
+    .success-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-weight: 700;
+      margin-bottom: 1rem;
+      background: linear-gradient(to right, #ffffff, #94a3b8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .success-message {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      line-height: 1.7;
+      margin-bottom: 2rem;
+    }
+
+    .success-details {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 2.5rem;
+      text-align: left;
+    }
+
+    .success-details .detail-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      font-size: 0.9rem;
+    }
+
+    .success-details .detail-row:last-child {
+      border-bottom: none;
+    }
+
+    .detail-label {
+      color: var(--text-secondary);
+    }
+
+    .detail-value {
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-weight: 500;
+    }
+
+    .success-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .success-actions .btn {
+      padding: 0.8rem 2rem;
+    }
+
+    @media (max-width: 768px) {
+      .success-card {
+        padding: 2.5rem 2rem;
+        margin: 0 1rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="preloader">
+    <div class="counter">0%</div>
+    <div class="curtain"></div>
+  </div>
+
+  <div id="noise-overlay"></div>
+  <div id="custom-cursor"></div>
+
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <span class="logo-text">aoxo<span class="logo-dot">.</span></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html#about" data-magnetic>About</a></li>
+        <li><a href="index.html#work" data-magnetic>Work</a></li>
+        <li><a href="index.html#projects" data-magnetic>Projects</a></li>
+        <li><a href="services.html" data-magnetic>Services</a></li>
+        <li><a href="index.html#skills" data-magnetic>Skills</a></li>
+        <li><a href="index.html#publications" data-magnetic>Publications</a></li>
+        <li><a href="index.html#blog" data-magnetic>Blogs</a></li>
+        <li><a href="index.html#contact" data-magnetic>Contact</a></li>
+      </ul>
+      <button id="theme-toggle" aria-label="Toggle theme" data-magnetic>
+        <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="5" />
+          <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <div class="main-wrapper">
+    <section class="success-hero">
+      <div class="container">
+        <div class="success-card">
+          <div class="success-icon">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+
+          <h1 class="success-title">Payment Confirmed</h1>
+          <p class="success-message">
+            Your consultation booking fee of <strong>₹500</strong> has been received successfully.
+            We'll reach out to you within 24 hours to schedule your session.
+          </p>
+
+          <div class="success-details">
+            <div class="detail-row">
+              <span class="detail-label">Amount Paid</span>
+              <span class="detail-value">₹500.00</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Service</span>
+              <span class="detail-value">Consultation Booking</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Contact</span>
+              <span class="detail-value">+91 8891484107</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Email</span>
+              <span class="detail-value">aloshdenny@gmail.com</span>
+            </div>
+          </div>
+
+          <div class="success-actions">
+            <a href="index.html" class="btn btn-primary" data-magnetic>Back to Home</a>
+            <a href="services.html" class="btn btn-outline" data-magnetic>View Services</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="sticky-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p class="copyright">© 2026 Alosh Denny. Made with <span class="heart">♥</span> & Code.</p>
+        <div class="footer-links">
+          <a href="policies.html" data-magnetic>Our Policies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

@@ -682,6 +682,17 @@
                   </svg>
                 </span>
               </a>
+              <button id="pay-consultation-btn" class="magnetic-btn pay-btn" data-magnetic onclick="initiatePayment()">
+                <span class="btn-text">Book Consultation · ₹500</span>
+                <span class="btn-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+                    <line x1="1" y1="10" x2="23" y2="10"></line>
+                  </svg>
+                </span>
+                <span class="pay-loading" style="display:none;">Processing...</span>
+              </button>
             </div>
 
             <div class="footer-socials">
@@ -738,6 +749,49 @@
   </div>
 
   <script src="script.js"></script>
+  <script>
+    // PhonePe Payment Integration
+    // IMPORTANT: Replace YOUR_VERCEL_APP_URL with your actual Vercel deployment URL
+    const PAYMENT_API_URL = 'https://phonepe-api.vercel.app/api/create-order';
+
+    async function initiatePayment() {
+      const btn = document.getElementById('pay-consultation-btn');
+      const btnText = btn.querySelector('.btn-text');
+      const btnIcon = btn.querySelector('.btn-icon');
+      const loading = btn.querySelector('.pay-loading');
+
+      // Show loading state
+      btnText.style.display = 'none';
+      btnIcon.style.display = 'none';
+      loading.style.display = 'inline';
+      btn.disabled = true;
+
+      try {
+        const res = await fetch(PAYMENT_API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+        });
+
+        const data = await res.json();
+
+        if (data.success && data.checkoutUrl) {
+          window.location.href = data.checkoutUrl;
+        } else {
+          alert('Unable to initiate payment. Please try again or contact us directly.');
+          console.error('Payment error:', data);
+        }
+      } catch (err) {
+        alert('Something went wrong. Please try again or contact us at aloshdenny@gmail.com');
+        console.error('Payment fetch error:', err);
+      } finally {
+        // Reset button state
+        btnText.style.display = 'inline';
+        btnIcon.style.display = 'inline';
+        loading.style.display = 'none';
+        btn.disabled = false;
+      }
+    }
+  </script>
 </body>
 
 </html>
