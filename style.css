@@ -642,6 +642,7 @@ ul {
   display: flex;
   flex-direction: column;
   height: 100%;
+  cursor: pointer;
 }
 
 .project-card:hover {
@@ -734,7 +735,7 @@ ul {
   margin-bottom: 4rem;
 }
 
-#email-copy-btn, #phone-contact-btn {
+#email-copy-btn, #phone-contact-btn, .pay-btn {
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
   padding: 1rem 2rem;

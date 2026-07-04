@@ -7,7 +7,7 @@
 const preloader = document.getElementById('preloader');
 const counter = document.querySelector('.counter');
 
-if (preloader) {
+if (preloader && counter) {
   let count = 0;
   const updateCounter = () => {
     count += Math.floor(Math.random() * 10) + 1;
@@ -23,8 +23,11 @@ if (preloader) {
         counter.style.opacity = '0';
         counter.style.transition = 'opacity 0.5s ease';
 
-        preloader.querySelector('.curtain').style.transform = 'scaleY(0)';
-        preloader.querySelector('.curtain').style.transition = 'transform 0.8s cubic-bezier(0.76, 0, 0.24, 1)';
+        const curtain = preloader.querySelector('.curtain');
+        if (curtain) {
+          curtain.style.transform = 'scaleY(0)';
+          curtain.style.transition = 'transform 0.8s cubic-bezier(0.76, 0, 0.24, 1)';
+        }
 
         setTimeout(() => {
           preloader.style.display = 'none';
@@ -995,4 +998,19 @@ function createExplosion(x, y) {
     }, 2000 + delay);
   }
 }
+
+// Make project cards clickable
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.project-card').forEach(card => {
+    card.addEventListener('click', (e) => {
+      // If the click is already on an anchor/link or inside it, do nothing
+      if (e.target.closest('a')) return;
+
+      const link = card.querySelector('.project-link');
+      if (link) {
+        link.click();
+      }
+    });
+  });
+});
 
